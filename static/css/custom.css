@@ -56,13 +56,46 @@ h4 + * {
   font-size: 0.8em;
 }
 
-/* ナビゲーション：左寄せ、テーマ切替：右寄せ */
+/* ナビゲーション：左寄せ、テーマ切替は .nav-actions ごと右寄せ */
 #nav-bar {
   justify-content: flex-start;
 }
 
-.theme-toggle {
+.nav-actions {
   margin-left: auto;
+}
+
+/* サイト名を左端に揃える（テーマの .nav-list a は左右 0.25rem の padding を持つ） */
+.nav-list a {
+  padding-inline: 0;
+}
+
+/* テーマ切替アイコンは現在のモードを表す
+   テーマは切替先のアイコンを出すので、表示を入れ替える */
+.theme-toggle .icon-dark {
+  display: none;
+}
+
+.theme-toggle .icon-light {
+  display: inline-block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-dark {
+  display: inline-block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) .theme-toggle .icon-dark {
+    display: inline-block;
+  }
+
+  html:not([data-theme]) .theme-toggle .icon-light {
+    display: none;
+  }
 }
 
 /* 段落の字下げ */
