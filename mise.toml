@@ -1,3 +1,4 @@
 [tools]
 node = "24"
+zola = "0.22.1"
 "aqua:lycheeverse/lychee" = "latest"
