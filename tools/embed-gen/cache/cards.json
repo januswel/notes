@@ -58,6 +58,14 @@
     "siteName": "arXiv.org",
     "image": "https://arxiv.org/static/browse/0.3.4/images/arxiv-logo-fb.png"
   },
+  "https://bitol-io.github.io/open-data-contract-standard/latest/": {
+    "url": "https://bitol-io.github.io/open-data-contract-standard/latest/",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:38.911Z",
+    "title": "Definition: Open Data Contract Standard (ODCS) - Open Data Contract Standard",
+    "description": "Details of the Open Data Contract Standard (ODCS). Includes fundamentals, datasets, schemas, data quality, pricing, stakeholders, roles, service-level agreements and other properties.",
+    "image": "https://bitol-io.github.io/open-data-contract-standard/v3.2.0/assets/images/social/index.png"
+  },
   "https://codescene.com/": {
     "url": "https://codescene.com/",
     "status": "ok",
@@ -75,6 +83,24 @@
     "siteName": "GitHub",
     "image": "https://opengraph.githubassets.com/cfefa9fb8f8a6a4934600defa80efbe11cc70f0a1eedec78d0d879f70817f7a6/BerriAI/litellm"
   },
+  "https://github.com/being-ish/agent-skills/tree/main/plugins/suggestion-box": {
+    "url": "https://github.com/being-ish/agent-skills/tree/main/plugins/suggestion-box",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:30.888Z",
+    "title": "agent-skills/plugins/suggestion-box at main · being-ish/agent-skills",
+    "description": "Contribute to being-ish/agent-skills development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "image": "https://opengraph.githubassets.com/f144cfb25d8862d36b02f1e7469d713aa638b7c0ae9ce64adaf0f1f9b0c9ee80/being-ish/agent-skills"
+  },
+  "https://github.com/gastownhall/beads": {
+    "url": "https://github.com/gastownhall/beads",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:38.014Z",
+    "title": "GitHub - gastownhall/beads: Beads - A memory upgrade for your coding agent",
+    "description": "Beads - A memory upgrade for your coding agent. Contribute to gastownhall/beads development by creating an account on GitHub.",
+    "siteName": "GitHub",
+    "image": "https://opengraph.githubassets.com/592e8a7b72486a8ef7a5aeea6ebbc21b72f4f36ee47f9dc106a477f185897345/gastownhall/beads"
+  },
   "https://github.com/snyk/agent-scan": {
     "url": "https://github.com/snyk/agent-scan",
     "status": "ok",
@@ -84,11 +110,29 @@
     "siteName": "GitHub",
     "image": "https://opengraph.githubassets.com/6b30ed9d8c5842dee26966e0d8035fc105fefec1b27e53332b9a12f410392232/snyk/agent-scan"
   },
+  "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/": {
+    "url": "https://globalriskinstitute.org/publication/quantum-threat-timeline-report-2025b/",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:28.647Z",
+    "title": "Quantum Threat Timeline Report 2025 - Global Risk Institute",
+    "description": "Experts in quantum computing forecast when quantum computers will be a threat to cybersecurity.",
+    "siteName": "Global Risk Institute",
+    "image": "https://globalriskinstitute.org/wp-content/uploads/2026/02/quantum_key_with_qubit.jpg"
+  },
   "https://ja.wikipedia.org/wiki/%E6%88%A6%E5%A0%B4%E3%81%AE%E9%9C%A7": {
     "url": "https://ja.wikipedia.org/wiki/%E6%88%A6%E5%A0%B4%E3%81%AE%E9%9C%A7",
     "status": "ok",
     "fetchedAt": "2026-07-06T12:50:55.582Z",
     "title": "戦場の霧 - Wikipedia"
+  },
+  "https://learn.chatgpt.com/ja-JP/docs": {
+    "url": "https://learn.chatgpt.com/ja-JP/docs",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:35.675Z",
+    "title": "ChatGPT | ChatGPT Learn",
+    "description": "難易度の高い仕事やソフトウェア開発に ChatGPT を活用できます。",
+    "siteName": "ChatGPT Learn",
+    "image": "https://learn.chatgpt.com/og/ja-JP/docs.png"
   },
   "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html": {
     "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
@@ -107,6 +151,15 @@
     "siteName": "martinfowler.com",
     "image": "https://martinfowler.com/logo-sq.png"
   },
+  "https://mise.jdx.dev/": {
+    "url": "https://mise.jdx.dev/",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:32.882Z",
+    "title": "Dev tools, env vars, and tasks in one CLI | mise-en-place",
+    "description": "Install a project's tools, set its environment variables, and run its tasks from one mise.toml that works in your shell, editor, and CI.",
+    "siteName": "mise-en-place",
+    "image": "https://mise.jdx.dev/social/18d64ec36ba0a6df.png"
+  },
   "https://news.yahoo.co.jp/articles/1643f26a3944aa20c151040410a3122157cb66c7": {
     "url": "https://news.yahoo.co.jp/articles/1643f26a3944aa20c151040410a3122157cb66c7",
     "status": "ok",
@@ -115,6 +168,15 @@
     "description": "LINEヤフーは、同社が展開する「Yahoo! JAPAN」の各種サービスを利用するためのID「Yahoo! JAPAN ID」のログイン方法を「パスキー」に一本化する、と4月14日発表した。安全性",
     "siteName": "Yahoo!ニュース",
     "image": "https://newsatcl-pctr.c.yimg.jp/t/amd-img/20260415-00000008-webtan-000-2-view.jpg?exp=10800"
+  },
+  "https://opencode.ai/": {
+    "url": "https://opencode.ai/",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:36.278Z",
+    "title": "OpenCode | The open source coding agent for any model",
+    "description": "OpenCode is the open source coding agent that works where you do. Connect AI models from 200+ providers, including Claude, GPT and Gemini, or start free.",
+    "siteName": "OpenCode",
+    "image": "https://opencode.ai/files/site/og/home-98637499f6.png"
   },
   "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646": {
     "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6097646",
@@ -131,6 +193,14 @@
     "description": "Claude API Documentation",
     "siteName": "Claude API Docs"
   },
+  "https://quint.sh/": {
+    "url": "https://quint.sh/",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:40.424Z",
+    "title": "Quint: stay in command by understanding what matters",
+    "description": "Quint Studio is your structured way to adopt formal methods, helping you validate what matters most and deepen your understanding of your software with every check.",
+    "image": "https://quint.sh/og.jpg"
+  },
   "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/": {
     "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
     "status": "ok",
@@ -145,6 +215,15 @@
     "status": "ok",
     "fetchedAt": "2026-04-29T07:45:12.610Z",
     "title": "Emotion Concepts and their Function in a Large Language Model"
+  },
+  "https://victoriametrics.com/": {
+    "url": "https://victoriametrics.com/",
+    "status": "ok",
+    "fetchedAt": "2026-11-30T14:48:31.810Z",
+    "title": "VictoriaMetrics: Simple, Reliable & Efficient Observability",
+    "description": "Monitoring & observability for metrics, logs and traces. Fast, high-performance, open source database solutions from VictoriaMetrics.",
+    "siteName": "VictoriaMetrics",
+    "image": "https://victoriametrics.com/images/preview/homepage-feature.webp"
   },
   "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents": {
     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
