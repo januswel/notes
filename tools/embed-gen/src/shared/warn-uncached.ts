@@ -2,8 +2,8 @@ import { join } from "path";
 import { collectUrls } from "./collect-urls.js";
 import { loadCache } from "./cache.js";
 import {
-  CARD_SHORTCODE_PATTERN,
-  XPOST_SHORTCODE_PATTERN,
+  CARD_COMPONENT_PATTERN,
+  XPOST_COMPONENT_PATTERN,
 } from "./patterns.js";
 
 interface EmbedRecord {
@@ -18,12 +18,12 @@ interface EmbedGroup {
 }
 
 const GROUPS: EmbedGroup[] = [
-  { label: "card", pattern: CARD_SHORTCODE_PATTERN, cacheFile: "cache/cards.json" },
-  { label: "x_post", pattern: XPOST_SHORTCODE_PATTERN, cacheFile: "cache/posts.json" },
+  { label: "card", pattern: CARD_COMPONENT_PATTERN, cacheFile: "cache/cards.json" },
+  { label: "x_post", pattern: XPOST_COMPONENT_PATTERN, cacheFile: "cache/posts.json" },
 ];
 
 /**
- * content/ の card / x_post shortcode URL のうち、cache に status ok レコードが
+ * content/ の card / x_post component URL のうち、cache に status ok レコードが
  * 無いものを warn として列挙する。watch は fetch を走らせないため、開発中に
  * `mise run fetch` の実行が必要だと気付けるようにするのが目的。
  */

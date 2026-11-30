@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import { globSync } from "glob";
 
 /**
- * `content/**\/*.md` を走査し、shortcode 正規表現の URL 引数を集める。
+ * `content/**\/*.md` を走査し、component 正規表現の URL 引数を集める。
  * frontmatter (`+++ ... +++`) とコードフェンス内は除外する。
  */
 export function collectUrls(contentDir: string, pattern: RegExp): string[] {

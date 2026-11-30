@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from "fs";
 import { globSync } from "glob";
 
 /**
- * cache に変更があったとき、対象 shortcode を含む md ファイルに同じ内容を書き戻して
+ * cache に変更があったとき、対象 component を含む md ファイルに同じ内容を書き戻して
  * 「Data 変更」イベントを発火させる。zola serve が content 変更として検知し再レンダリングする。
  * 単なる mtime 更新（utimes）では Metadata イベントになり Zola serve が拾わないため、
  * writeFileSync で実体を書き直す必要がある。

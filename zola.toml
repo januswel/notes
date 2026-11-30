@@ -5,6 +5,7 @@ compile_sass = false
 minify_html = false
 generate_feeds = true
 generate_sitemap = true
+default_language = "ja"
 theme = "anemone"
 
 taxonomies = [
@@ -23,13 +24,29 @@ insert_anchor_links = "right"
 [markdown.highlighting]
 theme = "catppuccin-mocha"
 
+# テーマが表示する文言。未定義のキーは英語の fallback が出る
+[translations]
+nav_label = "メインナビゲーション"
+theme_toggle = "配色を切り替える"
+skip_to_content = "本文へ移動"
+table_of_contents = "目次"
+tags = "タグ"
+pagination = "ページ送り"
+previous_page = "前のページ"
+next_page = "次のページ"
+page_of = "{current} / {total}"
+all_tags = "タグ一覧"
+tagged_with = "「{term}」の記事"
+post_count = "{count} 件"
+no_tags = "タグはまだありません。"
+rss_feed = "RSS フィード"
+
 [extra]
 author = "januswel"
 author_url = "https://januswel.com"
 list_pages = true
 default_og_image = "og/default.png"
-enable_search = false
 
 header_nav = [
-  { url = "/", name_en = "januswel's notes" },
+  { url = "/", name = "januswel's notes" },
 ]
