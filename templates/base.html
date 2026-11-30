@@ -1,0 +1,129 @@
+{#-
+  themes/anemone/templates/base.html の複製。差分は「変更点」コメントの 3 箇所。
+-#}
+<!DOCTYPE html>
+{% set current_lang = lang | default(value=config.default_language) %}
+{% set page_title = "" %}
+{% if page is defined and page.title %}
+    {% set page_title = page.title %}
+{% elif section is defined and section.title %}
+    {% set page_title = section.title %}
+{% elif term is defined %}
+    {% set page_title = term.name %}
+{% elif taxonomy is defined %}
+    {% set page_title = <i18n.t key="all_tags" fallback="All tags" lang={current_lang} /> %}
+{% endif %}
+
+{% set page_description = "" %}
+{% if page is defined and page.description %}
+    {% set page_description = page.description %}
+{% elif section is defined and section.description %}
+    {% set page_description = section.description %}
+{% elif config.description %}
+    {% set page_description = config.description %}
+{% endif %}
+
+{% set content_translations = [] %}
+{% if page is defined %}
+    {% set content_translations = page.translations | default(value=[]) %}
+{% elif section is defined %}
+    {% set content_translations = section.translations | default(value=[]) %}
+{% endif %}
+
+{#- 変更点 1: og:image の既定を tools/og-image-gen が生成する og/<slug>.png にする -#}
+{% set page_image = "" %}
+{% if page is defined and page.extra.image %}
+    {% set page_image = page.extra.image %}
+{% elif section is defined and section.extra.image %}
+    {% set page_image = section.extra.image %}
+{% elif page is defined %}
+    {% set page_image = "og/" ~ page.slug ~ ".png" %}
+{% elif config.extra.default_og_image %}
+    {% set page_image = config.extra.default_og_image %}
+{% endif %}
+{% if page_image and not page_image is starting_with(pat="http") %}
+    {% set page_image = get_url(path=page_image) %}
+{% endif %}
+
+<html lang="{{ current_lang }}" dir="{{ text_direction(lang=current_lang) }}">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="color-scheme" content="light dark">
+        <title>{% block title %}{% if page_title and page_title != config.title %}{{ page_title }} | {{ config.title }}{% else %}{{ config.title }}{% endif %}{% endblock title %}</title>
+
+        {% if page_description %}<meta name="description" content="{{ page_description }}">{% endif %}
+        {% if config.extra.author %}<meta name="author" content="{{ config.extra.author }}">{% endif %}
+        {% if current_url is defined %}<link rel="canonical" href="{{ current_url }}">{% endif %}
+
+        {% for translation in content_translations %}
+        {% set translation_lang = config.default_language %}
+        {% if translation.lang %}{% set translation_lang = translation.lang %}{% endif %}
+        <link rel="alternate" hreflang="{{ translation_lang }}" href="{{ translation.permalink }}">
+        {% if translation_lang == config.default_language %}<link rel="alternate" hreflang="x-default" href="{{ translation.permalink }}">{% endif %}
+        {% endfor %}
+
+        {% if page_title %}<meta property="og:title" content="{{ page_title }}">{% endif %}
+        {% if page_description %}<meta property="og:description" content="{{ page_description }}">{% endif %}
+        <meta property="og:site_name" content="{{ config.title }}">
+        {#- 変更点 2: og:locale と og:image のサイズを出す #}
+        <meta property="og:locale" content="ja_JP">
+        <meta property="og:type" content="{% if page is defined %}article{% else %}website{% endif %}">
+        {% if current_url is defined %}<meta property="og:url" content="{{ current_url }}">{% endif %}
+        {% if page_image %}<meta property="og:image" content="{{ page_image }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">{% endif %}
+        {% if config.extra.twitter_card | default(value=true) %}
+        <meta name="twitter:card" content="{% if page_image %}summary_large_image{% else %}summary{% endif %}">
+        {% if page_title %}<meta name="twitter:title" content="{{ page_title }}">{% endif %}
+        {% if page_description %}<meta name="twitter:description" content="{{ page_description }}">{% endif %}
+        {% if page_image %}<meta name="twitter:image" content="{{ page_image }}">{% endif %}
+        {% endif %}
+
+        {% block rss %}
+        {% if config.generate_feeds %}
+        {% set feed_filename = config.feed_filenames[0] | default(value="atom.xml") %}
+        <link rel="alternate" type="{% if feed_filename == 'rss.xml' %}application/rss+xml{% else %}application/atom+xml{% endif %}" title="{{ config.title }}" href="{{ get_url(path=feed_filename, lang=current_lang, trailing_slash=false) }}">
+        {% endif %}
+        {% endblock rss %}
+
+        <script>
+            (function () {
+                try {
+                    var theme = localStorage.getItem("theme");
+                    if (theme !== "light" && theme !== "dark") {
+                        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+                    }
+                    document.documentElement.dataset.theme = theme;
+                } catch (error) {
+                    /* Storage may be unavailable; the CSS fallback still applies. */
+                }
+            })();
+        </script>
+        <noscript><style>#theme-toggle { display: none; }</style></noscript>
+
+        <link rel="stylesheet" href="{{ get_url(path='css/sucss.css') }}">
+        <link rel="stylesheet" href="{{ get_url(path='css/style.css') }}">
+        {#- 変更点 3: upstream は custom.css を読まなくなったので自前で読む #}
+        <link rel="stylesheet" href="{{ get_url(path='css/custom.css') }}">
+
+        {% set favicon = config.extra.favicon | default(value="favicon.ico") %}
+        {% if not favicon %}{% set favicon = "favicon.ico" %}{% endif %}
+        <link rel="icon" href="{% if favicon is starting_with(pat='http') %}{{ favicon }}{% else %}{{ get_url(path=favicon) }}{% endif %}">
+        {% block extra_head %}{% endblock extra_head %}
+    </head>
+    <body>
+        <a class="skip-link" href="#main">{{ <i18n.t key="skip_to_content" fallback="Skip to content" lang={current_lang} /> }}</a>
+        {% include "partials/header.html" %}
+
+        <main id="main">
+            {% block content %}{% endblock content %}
+        </main>
+
+        <footer>
+            {% include "footer.html" %}
+        </footer>
+
+        <script src="{{ get_url(path='js/script.js') }}" defer></script>
+    </body>
+</html>

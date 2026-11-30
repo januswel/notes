@@ -1,9 +1,5 @@
 {% extends "base.html" %}
 
-{% block extra_head %}
-{% include "partials/ogp.html" %}
-{% endblock %}
-
 {% block content %}
     {{ section.content | safe }}
 
@@ -18,7 +14,7 @@
     </ul>
     {% endif %}
 
-    {% if paginator %}
+    {% if paginator is defined and paginator.number_pagers > 1 %}
         {% include "partials/pagination.html" %}
     {% endif %}
-{% endblock %}
+{% endblock content %}

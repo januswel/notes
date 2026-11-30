@@ -1,3 +1,10 @@
+{#-
+  埋め込み用の component。tools/embed-gen の preprocess が src/*.md の URL 行を
+  `{{ <card url="..." /> }}` / `{{ <x_post url="..." /> }}` に変換し、
+  fetch がキャッシュした oEmbed / OG メタデータをここで描画する。
+-#}
+
+{% component card(url: string) -%}
 {%- set data = load_data(path="tools/embed-gen/cache/cards.json", format="json") -%}
 {%- set parts = url | split(pat="/") -%}
 {%- set hostname = parts[2] -%}
@@ -24,3 +31,15 @@
   <a href="{{ url | safe }}" target="_blank" rel="noreferrer noopener">{{ url }}</a>
 {%- endif -%}
 </div>
+{%- endcomponent card %}
+
+{% component x_post(url: string) -%}
+{%- set data = load_data(path="tools/embed-gen/cache/posts.json", format="json") -%}
+{%- if url in data and data[url].status == "ok" -%}
+{{ data[url].html | safe }}
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+{%- else -%}
+<blockquote class="twitter-tweet"><a href="{{ url | safe }}">View post on X</a></blockquote>
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+{%- endif -%}
+{%- endcomponent x_post %}

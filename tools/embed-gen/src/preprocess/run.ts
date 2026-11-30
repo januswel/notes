@@ -28,16 +28,16 @@ function wrapInlineUrls(line: string): string {
   });
 }
 
-function urlToShortcode(url: string): string {
+function urlToComponent(url: string): string {
   try {
     const { hostname } = new URL(url);
     if (hostname === "x.com" || hostname === "twitter.com") {
-      return `{{ x_post(url="${url}") }}`;
+      return `{{ <x_post url="${url}" /> }}`;
     }
   } catch {
     // fall through
   }
-  return `{{ card(url="${url}") }}`;
+  return `{{ <card url="${url}" /> }}`;
 }
 
 export function transformMd(text: string): string {
@@ -80,7 +80,7 @@ export function transformMd(text: string): string {
       continue;
     }
 
-    lines[i] = urlToShortcode(raw);
+    lines[i] = urlToComponent(raw);
   }
 
   return lines.join("\n");

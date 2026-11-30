@@ -4,13 +4,17 @@
 
 ## Build
 
+ツールは [mise](https://mise.jdx.dev/) で入れる。
+
 ```sh
-# Zola をインストール: https://www.getzola.org/documentation/getting-started/installation/
-./build.sh
+mise install
+mise run build
 ```
+
+CI (Cloudflare Workers Builds) は `./build.sh` を実行する。mise を入れてから `mise run build` を呼ぶ。
 
 ## Local preview
 
 ```sh
-zola serve
+mise run dev:local
 ```
