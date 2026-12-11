@@ -1,9 +1,9 @@
 +++
-title = "Claude sandbox 内で Git / GitHub を扱う"
+title = "Claude sandbox 内で GitHub を扱う"
 date = 2026-12-09T20:00:00+09:00
 +++
 
-[Thoughtworks Technology Radar でも上がっていた脅威モデリング](https://notes.januswel.com/technology-radar-vol-35/#Threat_modeling:_%E8%84%85%E5%A8%81%E3%83%A2%E3%83%87%E3%83%AA%E3%83%B3%E3%82%B0)をやった結果、まあちょっと動いたほうが良いでしょうということでまずは sandbox を固めましょうというやつ。まだいろいろ最中なので落ち着いたらまとめるが GitHub とのやりとりは最低ラインでも割と複雑だったので先に書いておく。
+[Thoughtworks Technology Radar でも上がっていた脅威モデリング](https://notes.januswel.com/technology-radar-vol-35/#Threat_modeling:_%E8%84%85%E5%A8%81%E3%83%A2%E3%83%87%E3%83%AA%E3%83%B3%E3%82%B0)をやった結果、対応したほうが良さそうということでいろいろ動かしている。まだ最中なので落ち着いたらまとめるが、GitHub とのやりとりは最低ラインでも割と複雑だったので先に書いておく。
 
 ## ポリシー
 
@@ -74,7 +74,7 @@ Bash で指定しているサブコマンド群は Edit で指定したものを
   "sandbox": {
     "filesystem": {
       "denyRead": [
-        "~/"
+        "~"
       ],
       "allowRead": [
         "~/work",
