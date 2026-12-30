@@ -1,9 +1,9 @@
-#!/usr/bin/env bash
-#MISE description="preprocess watch + zola serve"
+#!/bin/sh
+#MISE description="原稿の変換を監視しながら zola serve で表示する"
 
-# watcher をバックグラウンドで起動し、スクリプト終了時に trap で一緒に止める
-(cd tools/embed-gen && npm run watch) &
-WATCHER=$!
-trap 'kill $WATCHER 2>/dev/null' EXIT
+# zola serve の終了後に watcher が残るため EXIT で止める
+pnpm --filter embed-gen run watch &
+WATCHER_PID=$!
+trap 'kill $WATCHER_PID 2>/dev/null' EXIT
 
 zola serve

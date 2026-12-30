@@ -1,15 +1,8 @@
 #!/bin/sh
-#MISE description="埋め込みキャッシュ取得、OG 画像生成、zola build"
+#MISE description="埋め込みのキャッシュを取得し、OG 画像を生成し、zola build を実行する"
 set -e
 
-cd tools/embed-gen
-npm clean-install
-npm run fetch
-cd ../..
-
-cd tools/og-image-gen
-npm clean-install
-npm run generate
-cd ../..
-
+pnpm install --frozen-lockfile
+pnpm --filter embed-gen run fetch
+pnpm --filter og-image-gen run generate
 zola build

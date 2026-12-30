@@ -1,5 +1,4 @@
-import { readFileSync, writeFileSync } from "fs";
-import { globSync } from "glob";
+import { globSync, readFileSync, writeFileSync } from "fs";
 
 /**
  * cache に変更があったとき、対象 component を含む md ファイルに同じ内容を書き戻して
