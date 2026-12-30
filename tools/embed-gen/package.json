@@ -5,9 +5,9 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "fetch": "tsx src/main.ts",
-    "preprocess": "tsx src/main.ts --preprocess-only",
-    "watch": "tsx src/main.ts --watch",
+    "fetch": "node src/main.ts",
+    "preprocess": "node src/main.ts --preprocess-only",
+    "watch": "node src/main.ts --watch",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
@@ -20,7 +20,6 @@
   "devDependencies": {
     "@tsconfig/node26": "26.0.2",
     "@types/node": "26.6.12",
-    "tsx": "4.23.16",
     "typescript": "7.1.2"
   }
 }

@@ -204,9 +204,6 @@ importers:
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
-      tsx:
-        specifier: 4.23.16
-        version: 4.23.16
       typescript:
         specifier: 7.1.2
         version: 7.1.2
@@ -229,9 +226,6 @@ importers:
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
-      tsx:
-        specifier: 4.23.16
-        version: 4.23.16
       typescript:
         specifier: 7.1.2
         version: 7.1.2
@@ -1042,11 +1036,6 @@ packages:
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
 
-  tsx@4.23.16:
-    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
-    engines: {node: '>=18.0.0'}
-    hasBin: true
-
   typescript@7.1.2:
     resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
     engines: {node: '>=16.20.0'}
@@ -1682,12 +1671,6 @@ snapshots:
 
   tslib@2.9.1:
     optional: true
-
-  tsx@4.23.16:
-    dependencies:
-      esbuild: 0.28.2
-    optionalDependencies:
-      fsevents: 2.3.3
 
   typescript@7.1.2:
     optionalDependencies:

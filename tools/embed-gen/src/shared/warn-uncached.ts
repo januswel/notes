@@ -1,10 +1,10 @@
 import { join } from "path";
-import { collectUrls } from "./collect-urls.js";
-import { loadCache } from "./cache.js";
+import { collectUrls } from "./collect-urls.ts";
+import { loadCache } from "./cache.ts";
 import {
   CARD_COMPONENT_PATTERN,
   XPOST_COMPONENT_PATTERN,
-} from "./patterns.js";
+} from "./patterns.ts";
 
 interface EmbedRecord {
   status: "ok" | "failed";
