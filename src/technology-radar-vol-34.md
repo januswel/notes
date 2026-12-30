@@ -9,7 +9,7 @@ https://www.thoughtworks.com/radar
 
 [Preview は YouTube で公開されている](https://www.youtube.com/playlist?list=PL8f-F_Zx8XA-mWFSMGFbXx4UYWZIjFxy4)。
 
-[Technology Radar についてはここにまとめている](https://zenn.dev/beingish/articles/d3b2c23bcbcd6f)。
+[Technology Radar についてはここにまとめている](https://being-i.sh/blog/what-is-technology-radar/)。
 
 この記事では次のことがわかる。
 
@@ -20,12 +20,12 @@ https://www.thoughtworks.com/radar
 
 ## 過去まとめ
 
-- [Volume 33](https://zenn.dev/beingish/articles/b2c0127a74e278)
-- [Volume 32](https://zenn.dev/beingish/articles/7c67200c5a6ea9)
-- [Volume 31](https://zenn.dev/beingish/articles/b6f6ae477c7ea2)
-- [Volume 30](https://zenn.dev/beingish/articles/554260542fced5)
-- [Volume 29](https://zenn.dev/beingish/articles/edb33ee3775169)
-- [Volume 28](https://zenn.dev/beingish/articles/93d6a1a62ba100)
+- [Volume 33](https://being-i.sh/blog/technology-radar-vol-33/)
+- [Volume 32](https://being-i.sh/blog/technology-radar-vol-32/)
+- [Volume 31](https://being-i.sh/blog/technology-radar-vol-31/)
+- [Volume 30](https://being-i.sh/blog/technology-radar-vol-30/)
+- [Volume 29](https://being-i.sh/blog/technology-radar-vol-29/)
+- [Volume 28](https://being-i.sh/blog/technology-radar-vol-28/)
 
 ## 今号のテーマ
 
@@ -268,7 +268,7 @@ CLI で同様のことはできるので MCP である意味を考えよ、と�
 
 評価する方法はわかりやすいところではフォーマッターやリンターなど。こういった決定論的に動作するツール以外に、次のような自動コードレビューなども応用としてアリだ。
 
-https://zenn.dev/beingish/articles/0a3f09449cb869
+https://being-i.sh/blog/shift-left-with-claude-code-hooks/
 
 ただし生成したエージェント自体にレビューさせるよりも別系統、ベンダーが異なるエージェントにレビューさせたほうがバイアスを打ち消せる可能性があるので、この記事のまま使うのはやめたほうがいい。
 

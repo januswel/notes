@@ -7,7 +7,7 @@ date = 2026-11-16T16:00:00+09:00
 
 https://www.thoughtworks.com/radar
 
-[Technology Radar についてはここにまとめている](https://zenn.dev/beingish/articles/d3b2c23bcbcd6f)。
+[Technology Radar についてはここにまとめている](https://being-i.sh/blog/what-is-technology-radar/)。
 
 この記事では次のことがわかる。
 
@@ -19,12 +19,12 @@ https://www.thoughtworks.com/radar
 ## 過去まとめ
 
 - [Volume 34](https://notes.januswel.com/technology-radar-vol-34/)
-- [Volume 33](https://zenn.dev/beingish/articles/b2c0127a74e278)
-- [Volume 32](https://zenn.dev/beingish/articles/7c67200c5a6ea9)
-- [Volume 31](https://zenn.dev/beingish/articles/b6f6ae477c7ea2)
-- [Volume 30](https://zenn.dev/beingish/articles/554260542fced5)
-- [Volume 29](https://zenn.dev/beingish/articles/edb33ee3775169)
-- [Volume 28](https://zenn.dev/beingish/articles/93d6a1a62ba100)
+- [Volume 33](https://being-i.sh/blog/technology-radar-vol-33/)
+- [Volume 32](https://being-i.sh/blog/technology-radar-vol-32/)
+- [Volume 31](https://being-i.sh/blog/technology-radar-vol-31/)
+- [Volume 30](https://being-i.sh/blog/technology-radar-vol-30/)
+- [Volume 29](https://being-i.sh/blog/technology-radar-vol-29/)
+- [Volume 28](https://being-i.sh/blog/technology-radar-vol-28/)
 
 ## 今号のテーマ
 
