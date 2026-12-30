@@ -1,0 +1,9 @@
+packages:
+  - tools/*
+
+# 公開から 3 日未満のバージョンを入れない
+minimumReleaseAge: 4320
+
+allowBuilds:
+  esbuild: false
+  workerd: false

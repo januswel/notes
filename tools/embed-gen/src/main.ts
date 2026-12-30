@@ -8,6 +8,7 @@ const baseDir = resolve(toolDir, "../..");
 
 const args = new Set(process.argv.slice(2));
 const watchMode = args.has("--watch");
+const preprocessOnly = args.has("--preprocess-only");
 const refreshAll = args.has("--refresh");
 const refreshFailed = refreshAll || args.has("--refresh-failed");
 
@@ -20,6 +21,7 @@ async function main() {
     return;
   }
   await runPreprocess({ srcDir, outDir: contentDir });
+  if (preprocessOnly) return;
   await runCards({ baseDir, toolDir, refreshAll, refreshFailed });
   await runXPosts({ baseDir, toolDir, refreshAll, refreshFailed });
 }

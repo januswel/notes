@@ -5,25 +5,22 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "fetch": "npx tsx src/main.ts",
-    "watch": "npx tsx src/main.ts --watch",
+    "fetch": "tsx src/main.ts",
+    "preprocess": "tsx src/main.ts --preprocess-only",
+    "watch": "tsx src/main.ts --watch",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "dependencies": {
-    "cheerio": "^1.0.0",
-    "chokidar": "^5.0.0",
-    "glob": "^13.0.0"
+    "chokidar": "6.0.1",
+    "htmlparser2": "12.0.0"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
-    "tsx": "^4.0.0",
-    "typescript": "^6.0.0"
-  },
-  "allowScripts": {
-    "esbuild@0.28.1": true,
-    "fsevents@2.3.3": true
+    "@tsconfig/node26": "26.0.2",
+    "@types/node": "26.6.12",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2"
   }
 }

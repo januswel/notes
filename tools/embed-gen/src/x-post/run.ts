@@ -1,5 +1,7 @@
 import { join } from "path";
 import { collectUrls } from "../shared/collect-urls.js";
+import { describeError } from "../shared/describe-error.js";
+import { waitBetweenFetches } from "../shared/fetch-interval.js";
 import { loadCache, saveCache, type Cache } from "../shared/cache.js";
 import { touchMarkdownFiles } from "../shared/touch.js";
 import { XPOST_COMPONENT_PATTERN } from "../shared/patterns.js";
@@ -47,7 +49,7 @@ async function processUrl(
       authorUrl: oembed.author_url,
     };
   } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
+    const message = describeError(err);
     console.log(`    failed: ${message}`);
     cache[key] = {
       url: key,
@@ -84,9 +86,16 @@ export async function runXPosts(opts: RunOpts): Promise<void> {
 
   for (const url of urls) {
     try {
-      if (await processUrl(url, cache, opts.refreshAll, opts.refreshFailed))
+      const fetchAttempted = await processUrl(
+        url,
+        cache,
+        opts.refreshAll,
+        opts.refreshFailed
+      );
+      if (fetchAttempted) {
         mutated = true;
-      await new Promise((r) => setTimeout(r, 250));
+        await waitBetweenFetches();
+      }
     } catch (err) {
       console.error(`unexpected error for ${url}:`, err);
     }

@@ -1,26 +1,50 @@
 import { Resvg } from "@resvg/resvg-js";
-import { mkdirSync, readFileSync, writeFileSync } from "fs";
-import { globSync } from "glob";
+import { existsSync, globSync, mkdirSync, readFileSync, statSync, writeFileSync } from "fs";
 import { basename, join, resolve } from "path";
 import satori from "satori";
+import { parse } from "smol-toml";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const SITE_NAME = "januswel's notes";
+const ZOLA_SECTION_FILE_SLUG = "_index";
+const FONT_WEIGHT = 700;
 
 const baseDir = resolve(import.meta.dirname, "../../..");
 const contentDir = join(baseDir, "content");
 const outputDir = join(baseDir, "static/og");
 const fontPath = join(import.meta.dirname, "../fonts/NotoSansJP-Bold.ttf");
+const siteConfigPath = join(baseDir, "zola.toml");
+// satori と resvg のバージョンが変わると描画が変わりうる
+const lockfilePath = join(baseDir, "pnpm-lock.yaml");
+const SOURCE_PATHS_OF_EVERY_IMAGE = [siteConfigPath, fontPath, lockfilePath, import.meta.filename];
+
+interface SiteConfig {
+  title: string;
+}
+
+interface OgImage {
+  title: string;
+  outputPath: string;
+  sourcePaths: string[];
+}
+
+interface FrontMatter {
+  title?: string;
+}
 
 const fontData = readFileSync(fontPath);
+const siteConfig = parse(readFileSync(siteConfigPath, "utf-8")) as unknown as SiteConfig;
 
-function extractTitle(content: string): string | null {
+function parseFrontMatter(content: string): FrontMatter | null {
   const match = content.match(/^\+\+\+\s*\n([\s\S]*?)\n\+\+\+/);
-  if (!match) return null;
+  return match ? (parse(match[1]) as FrontMatter) : null;
+}
 
-  const titleMatch = match[1].match(/^title\s*=\s*"(.+)"/m);
-  return titleMatch ? titleMatch[1] : null;
+function isUpToDate(outputPath: string, sourcePaths: string[]): boolean {
+  if (!existsSync(outputPath)) return false;
+  const outputModifiedAt = statSync(outputPath).mtimeMs;
+  // 同じ時刻に入力が変わった場合を取りこぼさないよう、時刻が同じなら作り直す
+  return sourcePaths.every((sourcePath) => statSync(sourcePath).mtimeMs < outputModifiedAt);
 }
 
 async function generateOgImage(title: string, outputPath: string) {
@@ -37,6 +61,7 @@ async function generateOgImage(title: string, outputPath: string) {
           alignItems: "center",
           background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
           padding: "40px",
+          boxSizing: "border-box",
         },
         children: [
           {
@@ -52,13 +77,14 @@ async function generateOgImage(title: string, outputPath: string) {
                 borderRadius: "12px",
                 background: "rgba(255,255,255,0.05)",
                 padding: "40px 60px",
+                boxSizing: "border-box",
               },
               children: {
                 type: "div",
                 props: {
                   style: {
                     fontSize: "48px",
-                    fontWeight: 700,
+                    fontWeight: FONT_WEIGHT,
                     color: "#ffffff",
                     textAlign: "center",
                     lineHeight: 1.5,
@@ -83,10 +109,10 @@ async function generateOgImage(title: string, outputPath: string) {
                 props: {
                   style: {
                     fontSize: "24px",
-                    fontWeight: 700,
+                    fontWeight: FONT_WEIGHT,
                     color: "rgba(255,255,255,0.5)",
                   },
-                  children: SITE_NAME,
+                  children: siteConfig.title,
                 },
               },
             },
@@ -97,41 +123,48 @@ async function generateOgImage(title: string, outputPath: string) {
     {
       width: WIDTH,
       height: HEIGHT,
-      fonts: [
-        {
-          name: "Noto Sans JP",
-          data: fontData,
-          weight: 700,
-          style: "normal",
-        },
-      ],
+      fonts: [{ name: "Noto Sans JP", data: fontData, weight: FONT_WEIGHT, style: "normal" }],
     }
   );
 
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: "width", value: WIDTH },
-  });
-  const png = resvg.render().asPng();
+  const png = new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } }).render().asPng();
   writeFileSync(outputPath, png);
+  console.log(`Generated: ${outputPath}`);
+}
+
+function listOgImages(): OgImage[] {
+  const images: OgImage[] = [];
+
+  for (const contentPath of globSync(join(contentDir, "**/*.md"))) {
+    const slug = basename(contentPath, ".md");
+    if (slug === ZOLA_SECTION_FILE_SLUG) continue;
+
+    const frontMatter = parseFrontMatter(readFileSync(contentPath, "utf-8"));
+    if (!frontMatter?.title) continue;
+
+    images.push({
+      title: frontMatter.title,
+      outputPath: join(outputDir, `${slug}.png`),
+      sourcePaths: [contentPath, ...SOURCE_PATHS_OF_EVERY_IMAGE],
+    });
+  }
+  return images;
 }
 
 async function main() {
   mkdirSync(outputDir, { recursive: true });
 
-  const files = globSync(join(contentDir, "**/*.md"));
-
-  for (const file of files) {
-    const filename = basename(file, ".md");
-    if (filename === "_index") continue;
-
-    const content = readFileSync(file, "utf-8");
-    const title = extractTitle(content);
-    if (!title) continue;
-
-    const outputPath = join(outputDir, `${filename}.png`);
-    await generateOgImage(title, outputPath);
-    console.log(`Generated: ${outputPath}`);
+  const images = listOgImages();
+  let generatedCount = 0;
+  for (const image of images) {
+    if (isUpToDate(image.outputPath, image.sourcePaths)) continue;
+    await generateOgImage(image.title, image.outputPath);
+    generatedCount++;
   }
+  console.log(`Generated ${generatedCount} image(s), ${images.length - generatedCount} up to date`);
 }
 
-main().catch(console.error);
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

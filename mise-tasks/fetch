@@ -1,5 +1,6 @@
-#!/usr/bin/env bash
-#MISE description="card / x-post の oEmbed / OG メタデータを取得・キャッシュ"
-#MISE dir="tools/embed-gen"
+#!/bin/sh
+#MISE description="カードと X の埋め込みに使うメタデータを取得してキャッシュする"
+#USAGE flag "--refresh" help="取得済みも含めてすべて取り直す"
+#USAGE flag "--refresh-failed" help="失敗したものだけ取り直す"
 
-npm run fetch -- "$@"
+pnpm --filter embed-gen run fetch "$@"

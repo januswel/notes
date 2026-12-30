@@ -1,5 +1,4 @@
-import { readFileSync } from "fs";
-import { globSync } from "glob";
+import { globSync, readFileSync } from "fs";
 
 /**
  * `content/**\/*.md` を走査し、component 正規表現の URL 引数を集める。

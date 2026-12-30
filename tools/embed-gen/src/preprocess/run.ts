@@ -5,15 +5,45 @@ import {
   rmSync,
   existsSync,
   copyFileSync,
+  globSync,
 } from "fs";
 import { join, relative, dirname, extname } from "path";
-import { globSync } from "glob";
 import chokidar from "chokidar";
 import { warnUncachedEmbeds } from "../shared/warn-uncached.js";
 
 const URL_LINE = /^https?:\/\/\S+$/;
-const INLINE_URL = /(?<!\]\()(?<![="'])https?:\/\/[^\s<>"'`]+/g;
+const INLINE_URL = /(?<!\]\()(?<![="'<])https?:\/\/[^\s<>"'`]+/g;
 const TRAIL_PUNCT = /[.,;:!?]+$/;
+
+const TERA_DELIMITER = /\{\{|\{%|\{#/;
+const INLINE_CODE = /(`+[^`]*`+)/;
+const ROOT_RELATIVE_IMAGE = /(\]\(|src=")\/(images\/[^)\s"]+)/g;
+
+// Zola 0.23 は本文を Markdown として解析する前に Tera のテンプレートとして描画する
+// コード中の `{{` などが構文エラーになるので raw で囲む
+function wrapInRaw(text: string): string {
+  return `{% raw %}${text}{% endraw %}`;
+}
+
+
+// サイトを base_url のパスの下で配信するので、`/images/` で始まるパスはそのままでは届かない
+function resolveImagePaths(line: string): string {
+  return line.replace(
+    ROOT_RELATIVE_IMAGE,
+    (_, prefix: string, path: string) => `${prefix}{{ get_url(path="${path}") }}`
+  );
+}
+
+// インラインコードの中の URL をリンクにすると HTML がそのまま表示されるので、コードとそれ以外を分けて扱う
+function transformProse(line: string): string {
+  return line
+    .split(INLINE_CODE)
+    .map((segment) => {
+      if (!INLINE_CODE.test(segment)) return wrapInlineUrls(resolveImagePaths(segment));
+      return TERA_DELIMITER.test(segment) ? wrapInRaw(segment) : segment;
+    })
+    .join("");
+}
 
 function wrapInlineUrls(line: string): string {
   return line.replace(INLINE_URL, (match) => {
@@ -60,17 +90,20 @@ export function transformMd(text: string): string {
       inCodeFence = !inCodeFence;
       continue;
     }
-    if (inCodeFence) continue;
+    if (inCodeFence) {
+      if (TERA_DELIMITER.test(raw)) lines[i] = wrapInRaw(raw);
+      continue;
+    }
 
     if (!URL_LINE.test(raw)) {
-      lines[i] = wrapInlineUrls(raw);
+      lines[i] = transformProse(raw);
       continue;
     }
 
     const prev = i === 0 ? "" : lines[i - 1];
     const next = i === lines.length - 1 ? "" : lines[i + 1];
     if (prev.trim() !== "" || next.trim() !== "") {
-      lines[i] = wrapInlineUrls(raw);
+      lines[i] = transformProse(raw);
       continue;
     }
 
@@ -125,12 +158,18 @@ export interface WatcherOpts extends PreprocessOpts {
   toolDir: string;
 }
 
+function listFiles(rootDir: string): string[] {
+  return globSync("**/*", { cwd: rootDir, withFileTypes: true })
+    .filter((entry) => entry.isFile())
+    .map((entry) => join(entry.parentPath, entry.name));
+}
+
 export async function runPreprocess(opts: PreprocessOpts): Promise<void> {
   console.log("embed-gen[preprocess]: sync src/ → content/");
   const { srcDir, outDir } = opts;
 
   const relPaths = new Set(
-    globSync(`${srcDir}/**/*`, { nodir: true }).map((f) => relative(srcDir, f))
+    listFiles(srcDir).map((f) => relative(srcDir, f))
   );
 
   let modified = 0;
@@ -142,7 +181,7 @@ export async function runPreprocess(opts: PreprocessOpts): Promise<void> {
     }
   }
 
-  for (const outPath of globSync(`${outDir}/**/*`, { nodir: true })) {
+  for (const outPath of listFiles(outDir)) {
     const rel = relative(outDir, outPath);
     if (!relPaths.has(rel)) {
       rmSync(outPath);

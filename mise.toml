@@ -1,8 +1,13 @@
 [tools]
-node = "24"
-zola = "0.23.6"
+node = "lts"
+zola = "0.23"
 "aqua:lycheeverse/lychee" = "latest"
+
+[tool_config]
+locked = true
 
 [settings]
 minimum_release_age = "3d"
 lockfile_platforms = ["linux-x64", "macos-arm64"]
+# pnpm のバージョンは package.json の packageManager から読む
+idiomatic_version_file_enable_tools = ["pnpm"]

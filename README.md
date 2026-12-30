@@ -8,6 +8,7 @@
 
 ```sh
 mise install
+pnpm install
 mise run build
 ```
 
