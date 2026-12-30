@@ -1,7 +1,7 @@
 import { resolve } from "path";
-import { runCards } from "./card/run.js";
-import { runXPosts } from "./x-post/run.js";
-import { runPreprocess, runWatcher } from "./preprocess/run.js";
+import { runCards } from "./card/run.ts";
+import { runXPosts } from "./x-post/run.ts";
+import { runPreprocess, runWatcher } from "./preprocess/run.ts";
 
 const toolDir = resolve(import.meta.dirname, "..");
 const baseDir = resolve(toolDir, "../..");

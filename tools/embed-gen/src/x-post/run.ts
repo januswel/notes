@@ -1,12 +1,12 @@
 import { join } from "path";
-import { collectUrls } from "../shared/collect-urls.js";
-import { describeError } from "../shared/describe-error.js";
-import { waitBetweenFetches } from "../shared/fetch-interval.js";
-import { loadCache, saveCache, type Cache } from "../shared/cache.js";
-import { touchMarkdownFiles } from "../shared/touch.js";
-import { XPOST_COMPONENT_PATTERN } from "../shared/patterns.js";
-import { fetchOEmbed } from "./fetch-oembed.js";
-import type { PostRecord } from "./types.js";
+import { collectUrls } from "../shared/collect-urls.ts";
+import { describeError } from "../shared/describe-error.ts";
+import { waitBetweenFetches } from "../shared/fetch-interval.ts";
+import { loadCache, saveCache, type Cache } from "../shared/cache.ts";
+import { touchMarkdownFiles } from "../shared/touch.ts";
+import { XPOST_COMPONENT_PATTERN } from "../shared/patterns.ts";
+import { fetchOEmbed } from "./fetch-oembed.ts";
+import type { PostRecord } from "./types.ts";
 
 const TOUCH_PATTERN = /\{\{\s*<x_post\s/;
 

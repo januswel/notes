@@ -9,7 +9,7 @@ import {
 } from "fs";
 import { join, relative, dirname, extname } from "path";
 import chokidar from "chokidar";
-import { warnUncachedEmbeds } from "../shared/warn-uncached.js";
+import { warnUncachedEmbeds } from "../shared/warn-uncached.ts";
 
 const URL_LINE = /^https?:\/\/\S+$/;
 const INLINE_URL = /(?<!\]\()(?<![="'<])https?:\/\/[^\s<>"'`]+/g;

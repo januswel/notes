@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "generate": "tsx src/main.ts",
+    "generate": "node src/main.ts",
     "typecheck": "tsc --noEmit"
   },
   "engines": {
@@ -19,7 +19,6 @@
   "devDependencies": {
     "@tsconfig/node26": "26.0.2",
     "@types/node": "26.6.12",
-    "tsx": "4.23.16",
     "typescript": "7.1.2"
   }
 }
